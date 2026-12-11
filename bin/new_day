@@ -1,0 +1,49 @@
+#!/usr/bin/env ruby
+# Scaffolds a new day: bin/new_day 3
+require "fileutils"
+
+day_arg = ARGV[0]
+abort "Usage: bin/new_day DAY  (e.g. bin/new_day 3)" unless day_arg
+
+day = format("%02d", day_arg.to_i)
+dir = File.expand_path("../days/#{day}", __dir__)
+
+abort "days/#{day} already exists" if Dir.exist?(dir)
+
+FileUtils.mkdir_p(dir)
+
+File.write(File.join(dir, "solution.rb"), <<~RUBY)
+  # Day #{day}
+  # https://adventofcode.com/2026/day/#{day.to_i}
+
+  module Day#{day}
+    module_function
+
+    def part1(input)
+      input
+    end
+
+    def part2(input)
+      input
+    end
+  end
+RUBY
+
+File.write(File.join(dir, "cases.yml"), <<~YAML)
+  # Paste the puzzle's example input below and fill in the expected answer
+  # for each part as you learn it. Blank (nil) answers are skipped rather
+  # than failed, so it's safe to add a case before you know part2's answer.
+  #
+  # Add as many cases as you want -- some days give a different example
+  # for part 2, or add extra examples partway through; just add another
+  # list entry below.
+  - input: |
+      paste example input here
+    part1:
+    part2:
+YAML
+
+File.write(File.join(dir, "input.txt"), "")
+
+puts "Created days/#{day}/ (solution.rb, cases.yml, input.txt)"
+puts "Fetch your real input with: bin/fetch_input #{day.to_i}"

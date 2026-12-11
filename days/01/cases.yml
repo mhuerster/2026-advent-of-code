@@ -1,0 +1,11 @@
+# Paste the puzzle's example input below and fill in the expected answer
+# for each part as you learn it. Blank (nil) answers are skipped rather
+# than failed, so it's safe to add a case before you know part2's answer.
+#
+# Add as many cases as you want -- some days give a different example
+# for part 2, or add extra examples partway through; just add another
+# list entry below.
+- input: |
+    paste example input here
+  part1:
+  part2:

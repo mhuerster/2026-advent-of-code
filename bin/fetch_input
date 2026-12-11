@@ -1,0 +1,54 @@
+#!/usr/bin/env ruby
+# Downloads your personal puzzle input: bin/fetch_input 3
+#
+# Needs your adventofcode.com session cookie, either as:
+#   - the AOC_SESSION env var, or
+#   - a .session file at the repo root (gitignored) containing just the
+#     cookie value
+#
+# To grab the cookie: log into adventofcode.com, open devtools -> Application
+# / Storage -> Cookies, and copy the value of the "session" cookie.
+require "fileutils"
+require "net/http"
+require "uri"
+
+YEAR = 2026
+
+day_arg = ARGV[0]
+abort "Usage: bin/fetch_input DAY  (e.g. bin/fetch_input 3)" unless day_arg
+
+day = day_arg.to_i
+session_file = File.expand_path("../.session", __dir__)
+session = ENV["AOC_SESSION"]
+session ||= File.read(session_file).strip if File.exist?(session_file)
+
+unless session
+  abort <<~MSG
+    No AoC session cookie found.
+
+    Set AOC_SESSION=<cookie value>, or save the cookie value alone into a
+    .session file at the repo root (it's gitignored).
+  MSG
+end
+
+uri = URI("https://adventofcode.com/#{YEAR}/day/#{day}/input")
+request = Net::HTTP::Get.new(uri)
+request["Cookie"] = "session=#{session}"
+request["User-Agent"] = "github.com/mhuerster/2026-advent-of-code by mary.huerster@gmail.com"
+
+response = Net::HTTP.start(uri.host, uri.port, use_ssl: true) { |http| http.request(request) }
+
+unless response.is_a?(Net::HTTPSuccess)
+  abort "Failed to fetch day #{day} input: #{response.code} #{response.message}\n#{response.body}"
+end
+
+dest_dir = File.expand_path("../days/#{format('%02d', day)}", __dir__)
+FileUtils.mkdir_p(dest_dir)
+dest = File.join(dest_dir, "input.txt")
+
+if File.exist?(dest) && !File.read(dest).strip.empty?
+  abort "#{dest} already has content -- not overwriting. Delete it first to re-fetch."
+end
+
+File.write(dest, response.body)
+puts "Saved input to #{dest}"
