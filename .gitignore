@@ -1,0 +1,12 @@
+# Your personal puzzle inputs -- AoC asks you not to share these.
+days/**/input.txt
+
+# Your AoC session cookie, used by bin/fetch_input.
+.session
+
+# Ruby / bundler / rspec housekeeping
+.bundle/
+vendor/bundle/
+.rspec_status
+*.gem
+.DS_Store
